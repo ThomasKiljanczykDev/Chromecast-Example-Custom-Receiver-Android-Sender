@@ -1,5 +1,5 @@
 {
-    "app": "npx tsx bin/index.ts",
+    "app": "tsx bin/index.ts",
     "context": {
         "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
         "@aws-cdk/core:checkSecretUsage": true,

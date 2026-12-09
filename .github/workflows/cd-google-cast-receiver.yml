@@ -10,7 +10,7 @@ on:
           - 'development'
 
 env:
-  NODE_VERSION: '22'
+  NODE_VERSION: '26'
 
 jobs:
   deploy-app:
@@ -22,21 +22,29 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          working-directory: js
+          runtime: node@${{ env.NODE_VERSION }}
+          cache: true
+          install: false
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/GitHubActionsRole
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Install dependencies
         working-directory: js/receiver-app
-        run: yarn workspaces focus @thomas-kiljanczyk-dev/receiver-app
+        run: pnpm install --frozen-lockfile --filter @thomas-kiljanczyk-dev/receiver-app...
 
       - name: Build the app
         working-directory: js/receiver-app
-        run: yarn build
+        run: pnpm build
 
       - name: Deploy the app
         run: aws s3 sync js/receiver-app/dist s3://${{ vars.RECEIVER_APP_AWS_BUCKET_NAME }}/ --delete
