@@ -11,11 +11,11 @@
     "devDependencies": {
         "@thomas-kiljanczyk-dev/eslint-config": "workspace:*",
         "@trivago/prettier-plugin-sort-imports": "^5.2.2",
-        "eslint": "^9.34.0",
+        "eslint": "^9.39.5",
         "husky": "^9.1.7",
-        "prettier": "^3.6.2",
-        "typescript": "^5.9.2",
-        "typescript-eslint": "^8.41.0"
+        "prettier": "^3.10.2",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.75.0"
     },
     "engines": {
         "node": ">=26"
