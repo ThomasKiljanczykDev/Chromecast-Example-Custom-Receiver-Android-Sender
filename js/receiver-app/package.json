@@ -13,7 +13,7 @@
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@types/chromecast-caf-receiver": "^6.0.27",
+        "@types/chromecast-caf-receiver": "^7.0.1",
         "typescript": "^6.0.3",
         "vite": "^8.4.2"
     },

@@ -3,8 +3,6 @@
  * Copyright (c) 2021 . All rights reserved.
  * Last modified 16/04/2021, 09:10
  */
-import type { DisconnectReason, EventType } from 'chromecast-caf-receiver/cast.framework.system';
-
 import { handleMoveCommand, handleTextCommand } from './command-handlers';
 import { MOVE_NAMESPACE, TEXT_NAMESPACE } from './constants';
 import { MoveCommandSchema, TextCommandSchema } from './models';
@@ -18,18 +16,21 @@ function onContentLoaded() {
     /**
      * Handle disconnect
      */
-    castReceiverContext.addEventListener('senderdisconnected' as EventType, event => {
-        if (!(event instanceof cast.framework.system.SenderDisconnectedEvent)) {
-            return;
-        }
+    castReceiverContext.addEventListener(
+        cast.framework.system.EventType.SENDER_DISCONNECTED,
+        event => {
+            if (!(event instanceof cast.framework.system.SenderDisconnectedEvent)) {
+                return;
+            }
 
-        if (
-            castReceiverContext.getSenders().length === 0 &&
-            event.reason === ('requested_by_sender' as DisconnectReason)
-        ) {
-            window.close();
+            if (
+                castReceiverContext.getSenders().length === 0 &&
+                event.reason === cast.framework.system.DisconnectReason.REQUESTED_BY_SENDER
+            ) {
+                window.close();
+            }
         }
-    });
+    );
 
     /**
      * Control message listener setup

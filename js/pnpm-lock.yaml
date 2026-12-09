@@ -264,8 +264,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@types/chromecast-caf-receiver':
-        specifier: ^6.0.27
-        version: 6.0.27
+        specifier: ^7.0.1
+        version: 7.0.1
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -738,8 +738,8 @@ packages:
       svelte:
         optional: true
 
-  '@types/chromecast-caf-receiver@6.0.27':
-    resolution: {integrity: sha512-8iyp1C3Dl5NSKQVl1ZOrTLDZtIqALhOL74IvzsbAOsyATXFPSt9nmtww0jstnqoUtRYc5UjI51uIumEfd3Z+dQ==}
+  '@types/chromecast-caf-receiver@7.0.1':
+    resolution: {integrity: sha512-vR8pWpG/1oSY4ZKjuASRjpOl4ODmSiOXct9eQ6zZZxoiA7l5c829rXWbdS97P08ZOpTxM6icRI5GdGu00buS0A==}
 
   '@types/esrecurse@4.3.1':
     resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
@@ -1637,7 +1637,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@types/chromecast-caf-receiver@6.0.27': {}
+  '@types/chromecast-caf-receiver@7.0.1': {}
 
   '@types/esrecurse@4.3.1': {}
 
