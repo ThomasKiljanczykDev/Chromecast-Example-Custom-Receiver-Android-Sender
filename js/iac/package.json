@@ -11,16 +11,14 @@
     "dependencies": {
         "@aws-solutions-constructs/aws-cloudfront-s3": "^2.107.1",
         "@t3-oss/env-core": "^0.13.11",
-        "aws-cdk": "^2.1149.0",
         "aws-cdk-lib": "^2.278.0",
         "constructs": "^10.8.1",
-        "dotenv": "^17.4.2",
-        "source-map-support": "^0.5.21",
+        "dotenv": "^18.0.10",
         "zod": "^4.6.7"
     },
     "devDependencies": {
         "@types/node": "^26.6.11",
-        "@types/source-map-support": "^0.5.10",
+        "aws-cdk": "^2.1149.0",
         "tsx": "^4.23.15",
         "typescript": "^6.0.3"
     }
