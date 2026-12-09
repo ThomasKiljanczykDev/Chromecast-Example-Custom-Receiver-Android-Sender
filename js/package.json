@@ -10,7 +10,7 @@
     },
     "devDependencies": {
         "@thomas-kiljanczyk-dev/eslint-config": "workspace:*",
-        "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+        "@trivago/prettier-plugin-sort-imports": "^6.1.0",
         "eslint": "^10.16.0",
         "husky": "^9.1.7",
         "prettier": "^3.10.2",
