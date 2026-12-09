@@ -9,7 +9,7 @@ containing the receiver web application and its AWS infrastructure deployment.
 
 ## Project Structure
 
-This is a Yarn workspace monorepo containing three packages:
+This is a pnpm workspace monorepo containing three packages:
 
 - **`receiver-app/`** - The main Chromecast receiver web application built with TypeScript and Vite
 - **`iac/`** - Infrastructure as Code using AWS CDK for deploying the receiver app to AWS CloudFront + S3
@@ -18,7 +18,7 @@ This is a Yarn workspace monorepo containing three packages:
 ## Prerequisites
 
 - Node.js (v22 or later recommended)
-- Yarn 4.x (using Yarn Berry with node_modules)
+- pnpm 12.x (the exact version is pinned in `package.json` `packageManager`)
 - Google Cast SDK Developer Console access
 
 ## Setup
@@ -26,7 +26,7 @@ This is a Yarn workspace monorepo containing three packages:
 1. Install dependencies:
 
     ```bash
-    yarn install
+    pnpm install
     ```
 
 2. Configure your Chromecast App ID in the receiver app if needed.
@@ -38,7 +38,7 @@ This is a Yarn workspace monorepo containing three packages:
 ```bash
 # Start the development server
 cd receiver-app
-yarn dev
+pnpm dev
 ```
 
 The app will be available at `http://localhost:5173` (or the port shown in the terminal).
@@ -48,10 +48,10 @@ The app will be available at `http://localhost:5173` (or the port shown in the t
 ```bash
 # Build the receiver app
 cd receiver-app
-yarn build
+pnpm build
 
 # Or build with development configuration
-yarn build:development
+pnpm build:development
 ```
 
 The built files will be in `receiver-app/dist/`.
@@ -62,14 +62,14 @@ The built files will be in `receiver-app/dist/`.
 
 ```bash
 # Run ESLint across the entire workspace
-yarn lint
+pnpm lint
 ```
 
 ### Formatting
 
 ```bash
 # Format all files with Prettier
-yarn format
+pnpm format
 ```
 
 ### Type Checking
@@ -77,11 +77,11 @@ yarn format
 ```bash
 # Check TypeScript types in receiver-app
 cd receiver-app
-yarn check-types
+pnpm check-types
 
 # Check TypeScript types in IAC
 cd ../iac
-yarn check-types
+pnpm check-types
 ```
 
 ## Deployment
@@ -92,20 +92,20 @@ The project uses AWS CDK to deploy the receiver app to AWS CloudFront with S3 st
 cd iac
 
 # Compile TypeScript
-yarn compile
+pnpm compile
 
 # Deploy to AWS
-yarn cdk deploy
+pnpm cdk deploy
 ```
 
 ## Git Hooks
 
 This project uses Husky for Git hooks.
-Pre-commit hooks are automatically installed when you run `yarn install` and will run linting checks before each commit.
+Pre-commit hooks are automatically installed when you run `pnpm install` and will run linting checks before each commit.
 
 ## Additional Resources
 
 - [Google Cast Web Receiver Documentation](https://developers.google.com/cast/docs/web_receiver/basic?hl=en)
 - [Vite Documentation](https://vitejs.dev/)
 - [AWS CDK Documentation](https://docs.aws.amazon.com/cdk/)
-- [Yarn Workspaces Documentation](https://yarnpkg.com/features/workspaces)
+- [pnpm Workspaces Documentation](https://pnpm.io/workspaces)

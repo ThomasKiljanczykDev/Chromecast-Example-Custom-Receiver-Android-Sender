@@ -3,13 +3,6 @@
     "name": "chromecast-example-custom-receiver",
     "type": "module",
     "private": true,
-    "workspaces": {
-        "packages": [
-            "iac",
-            "receiver-app",
-            "eslint-config"
-        ]
-    },
     "scripts": {
         "lint": "eslint . --cache --cache-strategy content --cache-location .cache/.eslintcache",
         "format": "prettier --config prettier.config.js  --write .",
@@ -21,7 +14,8 @@
         "eslint": "^9.34.0",
         "husky": "^9.1.7",
         "prettier": "^3.6.2",
-        "typescript": "^5.9.2"
+        "typescript": "^5.9.2",
+        "typescript-eslint": "^8.41.0"
     },
-    "packageManager": "yarn@4.9.4"
+    "packageManager": "pnpm@12.28.0"
 }

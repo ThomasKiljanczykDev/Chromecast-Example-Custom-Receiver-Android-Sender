@@ -31,11 +31,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
         with:
-          cache: 'yarn'
-          cache-dependency-path: 'js/yarn.lock'
+          working-directory: js
+          runtime: node@${{ env.NODE_VERSION }}
+          cache: true
+          install: false
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -44,9 +46,9 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Install CDK
-        run: yarn workspaces focus @thomas-kiljanczyk-dev/iac
+        run: pnpm install --frozen-lockfile --filter @thomas-kiljanczyk-dev/iac...
 
       - name: CDK Deploy
-        run: yarn cdk deploy ${{ inputs.stack_name }} --require-approval never
+        run: pnpm cdk deploy ${{ inputs.stack_name }} --require-approval never
         env:
           DEPLOYMENT_ENVIRONMENT: ${{ inputs.environment }}

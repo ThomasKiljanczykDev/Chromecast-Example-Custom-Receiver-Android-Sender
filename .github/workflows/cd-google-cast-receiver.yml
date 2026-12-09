@@ -24,6 +24,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          working-directory: js
+          runtime: node@${{ env.NODE_VERSION }}
+          cache: true
+          install: false
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -32,11 +40,11 @@ jobs:
 
       - name: Install dependencies
         working-directory: js/receiver-app
-        run: yarn workspaces focus @thomas-kiljanczyk-dev/receiver-app
+        run: pnpm install --frozen-lockfile --filter @thomas-kiljanczyk-dev/receiver-app...
 
       - name: Build the app
         working-directory: js/receiver-app
-        run: yarn build
+        run: pnpm build
 
       - name: Deploy the app
         run: aws s3 sync js/receiver-app/dist s3://${{ vars.RECEIVER_APP_AWS_BUCKET_NAME }}/ --delete

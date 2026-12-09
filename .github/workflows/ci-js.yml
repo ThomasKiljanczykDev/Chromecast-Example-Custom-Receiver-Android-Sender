@@ -22,29 +22,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
         with:
-          cache: 'yarn'
-          cache-dependency-path: 'js/yarn.lock'
+          working-directory: js
+          runtime: node@${{ env.NODE_VERSION }}
+          cache: true
+          install: false
 
       - name: Cache ESLint cache
         uses: actions/cache@v4
         with:
           path: js/.cache/.eslintcache
           # Invalidate cache when any of the listed files changes
-          key: ${{ runner.os }}-eslint-${{ hashFiles('js/yarn.lock', 'js/eslint-config/src/*', 'js/eslint-config/index.js', 'js/eslint.config.js', 'js/.cache/.eslintcache') }}
+          key: ${{ runner.os }}-eslint-${{ hashFiles('js/pnpm-lock.yaml', 'js/eslint-config/src/*', 'js/eslint-config/index.js', 'js/eslint.config.js', 'js/.cache/.eslintcache') }}
 
       - name: Install dependencies
-        run: yarn install --immutable
+        run: pnpm install --frozen-lockfile
 
       - name: Lint the code
-        run: yarn lint
+        run: pnpm lint
 
-#      - name: Check types - iac
-#        working-directory: js/iac
-#        run: yarn check-types
+      - name: Check types - iac
+        working-directory: js/iac
+        run: pnpm check-types
 
       - name: Check types - custom receiver app
         working-directory: js/receiver-app
-        run: yarn check-types
+        run: pnpm check-types

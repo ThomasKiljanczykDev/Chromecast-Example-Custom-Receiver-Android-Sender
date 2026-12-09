@@ -4,7 +4,6 @@ import { tsEslintConfig } from '@thomas-kiljanczyk-dev/eslint-config';
 
 export default tseslint.config(...tsEslintConfig, {
     ignores: [
-        '**/.yarn/',
         '**/dist*/',
         '**/build/',
         '**/.vscode/',

@@ -1,0 +1,8 @@
+packages:
+    - 'iac'
+    - 'receiver-app'
+    - 'eslint-config'
+
+# esbuild's install script links the prebuilt platform binary that Vite and tsx execute.
+allowBuilds:
+    esbuild: true
