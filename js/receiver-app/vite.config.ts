@@ -13,7 +13,7 @@ export default defineConfig({
         outDir: 'dist',
         emptyOutDir: true,
         sourcemap: false,
-        rollupOptions: {
+        rolldownOptions: {
             output: {
                 entryFileNames: 'js/script.[hash].js',
                 chunkFileNames: 'js/bundle.[hash].js',

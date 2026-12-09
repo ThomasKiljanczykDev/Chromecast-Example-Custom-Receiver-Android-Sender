@@ -5,16 +5,15 @@
     "type": "module",
     "main": "index.js",
     "dependencies": {
-        "@eslint/js": "^9.34.0",
-        "eslint-config-prettier": "^10.1.8",
-        "typescript-eslint": "^8.41.0"
+        "@eslint/js": "^10.0.1",
+        "eslint-config-prettier": "^10.2.0",
+        "typescript-eslint": "^8.75.0"
     },
     "devDependencies": {
-        "@types/eslint-config-prettier": "^6.11.3",
-        "eslint": "^9.34.0",
-        "typescript": "^5.9.2"
+        "eslint": "^10.16.0",
+        "typescript": "^6.0.3"
     },
     "peerDependencies": {
-        "eslint": "^9"
+        "eslint": "^10"
     }
 }

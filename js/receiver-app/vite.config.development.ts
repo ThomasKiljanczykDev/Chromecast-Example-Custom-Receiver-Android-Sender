@@ -9,10 +9,10 @@ export default defineConfig({
     build: {
         ...productionConfig.build,
         sourcemap: 'inline',
-        rollupOptions: {
-            ...productionConfig.build?.rollupOptions,
+        rolldownOptions: {
+            ...productionConfig.build?.rolldownOptions,
             output: {
-                ...productionConfig.build?.rollupOptions?.output,
+                ...productionConfig.build?.rolldownOptions?.output,
                 entryFileNames: 'js/[name].[hash].js',
                 chunkFileNames: 'js/[name].[hash].js',
                 assetFileNames: 'assets/[name].[hash].[ext]'

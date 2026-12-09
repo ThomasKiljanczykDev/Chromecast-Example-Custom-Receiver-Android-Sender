@@ -1,7 +1,7 @@
 // @ts-check
-import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
 
-export default tseslint.config({
+export default defineConfig({
     rules: {
         camelcase: ['warn', { properties: 'always' }],
         curly: 'warn',

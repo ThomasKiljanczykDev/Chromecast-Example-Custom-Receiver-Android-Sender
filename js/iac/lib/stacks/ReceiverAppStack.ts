@@ -23,13 +23,6 @@ export default class ReceiverAppStack extends cdk.Stack {
             domainName: props.domainNameBase
         });
 
-        const viewerResponseFunction = new cloudFront.Function(this, 'viewer-response-function', {
-            code: cloudFront.FunctionCode.fromFile({
-                filePath: 'lib/cloudfront-functions/viewer-security-headers.js'
-            }),
-            runtime: cloudFront.FunctionRuntime.JS_2_0
-        });
-
         const cloudFrontS3 = new CloudFrontToS3(this, 'cloudfront-s3', {
             bucketProps: {
                 bucketName: `example-custom-receiver-app-${props.deploymentEnvironment}`
@@ -40,11 +33,7 @@ export default class ReceiverAppStack extends cdk.Stack {
                 httpVersion: cloudFront.HttpVersion.HTTP2_AND_3,
                 domainNames: [DomainNameConstants.getReceiverAppDomainName(props.domainNameBase)],
                 certificate: props.certificate,
-                defaultRootObject: 'index.html',
-                viewerResponseFunction: {
-                    function: viewerResponseFunction,
-                    eventType: cloudFront.FunctionEventType.VIEWER_RESPONSE
-                }
+                defaultRootObject: 'index.html'
             },
             logS3AccessLogs: false,
             logCloudFrontAccessLog: false
