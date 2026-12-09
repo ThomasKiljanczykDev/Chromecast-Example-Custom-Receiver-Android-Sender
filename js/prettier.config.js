@@ -1,11 +1,11 @@
 /** @typedef { import('prettier').Config } PrettierConfig */
-/** @typedef { import('@trivago/prettier-plugin-sort-imports').PluginConfig } SortImportsConfig */
+/** @typedef { import('@ianvs/prettier-plugin-sort-imports').PluginConfig } SortImportsConfig */
 
 /**
  * @type {PrettierConfig & SortImportsConfig}
  */
 const prettierConfig = {
-    plugins: ['@trivago/prettier-plugin-sort-imports'],
+    plugins: ['@ianvs/prettier-plugin-sort-imports'],
     // Code style
     semi: true,
     tabWidth: 4,
@@ -16,10 +16,22 @@ const prettierConfig = {
     trailingComma: 'none',
     arrowParens: 'avoid',
     bracketSameLine: false,
-    // Import sort
-    importOrder: ['^[A-z]', '^@[^/]', '^@/', '^\\../', '^\\./', '^.+.s?css$', '^\\u0000.+'],
-    importOrderSeparation: true,
-    importOrderSortSpecifiers: true,
+    // Import sort ('' entries insert a blank line between groups; side-effect imports are never moved)
+    importOrder: [
+        '<BUILTIN_MODULES>',
+        '<THIRD_PARTY_MODULES>',
+        '',
+        '^@[^/]',
+        '',
+        '^@/',
+        '',
+        '^\\.\\./',
+        '',
+        '^\\./',
+        '',
+        '^.+\\.s?css$'
+    ],
+    importOrderCaseSensitive: true,
     importOrderParserPlugins: ['typescript', 'jsx', 'decorators-legacy']
 };
 
