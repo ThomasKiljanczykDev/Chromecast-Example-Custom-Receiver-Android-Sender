@@ -44,5 +44,13 @@ export default class ReceiverAppStack extends cdk.Stack {
             recordName: DomainNameConstants.getReceiverAppDomainName(props.domainNameBase),
             domainName: cloudFrontS3.cloudFrontWebDistribution.distributionDomainName
         });
+
+        new cdk.CfnOutput(this, 'DistributionId', {
+            value: cloudFrontS3.cloudFrontWebDistribution.distributionId
+        });
+
+        new cdk.CfnOutput(this, 'ContentBucketName', {
+            value: cloudFrontS3.s3BucketInterface.bucketName
+        });
     }
 }
