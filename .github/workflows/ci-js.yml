@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: '24'
+  NODE_VERSION: '26'
 
 jobs:
   ci-js:
@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: js
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@v3
@@ -31,7 +31,7 @@ jobs:
           install: false
 
       - name: Cache ESLint cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: js/.cache/.eslintcache
           # Invalidate cache when any of the listed files changes

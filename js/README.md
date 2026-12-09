@@ -17,7 +17,7 @@ This is a pnpm workspace monorepo containing three packages:
 
 ## Prerequisites
 
-- Node.js (v22 or later recommended)
+- Node.js 26 or later
 - pnpm 12.x (the exact version is pinned in `package.json` `packageManager`)
 - Google Cast SDK Developer Console access
 

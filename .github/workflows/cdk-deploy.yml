@@ -11,7 +11,7 @@ on:
         description: 'The name of the stack to deploy'
 
 env:
-  NODE_VERSION: '22'
+  NODE_VERSION: '26'
   AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
   AWS_REGION: ${{ vars.AWS_REGION }}
 
@@ -29,7 +29,7 @@ jobs:
         working-directory: js/iac
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@v3
@@ -40,7 +40,7 @@ jobs:
           install: false
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::${{ env.AWS_ACCOUNT_ID }}:role/GitHubActionsRole
           aws-region: ${{ env.AWS_REGION }}
