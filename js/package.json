@@ -9,8 +9,8 @@
         "prepare": "cd .. && husky ./js/.husky"
     },
     "devDependencies": {
+        "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
         "@thomas-kiljanczyk-dev/eslint-config": "workspace:*",
-        "@trivago/prettier-plugin-sort-imports": "^6.1.0",
         "eslint": "^10.16.0",
         "husky": "^9.1.7",
         "prettier": "^3.10.2",
