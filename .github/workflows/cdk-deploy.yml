@@ -9,6 +9,10 @@ on:
         required: true
         type: string
         description: 'The name of the stack to deploy'
+    outputs:
+      stack_outputs:
+        description: 'CloudFormation outputs of the deployed stack as a JSON object'
+        value: ${{ jobs.deploy.outputs.stack_outputs }}
 
 env:
   NODE_VERSION: '26'
@@ -24,6 +28,8 @@ jobs:
     name: Deploy
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
+    outputs:
+      stack_outputs: ${{ steps.stack-outputs.outputs.json }}
     defaults:
       run:
         working-directory: js/iac
@@ -49,6 +55,13 @@ jobs:
         run: pnpm install --frozen-lockfile --filter @thomas-kiljanczyk-dev/iac...
 
       - name: CDK Deploy
-        run: pnpm cdk deploy ${{ inputs.stack_name }} --require-approval never
+        run: pnpm cdk deploy "$STACK_NAME" --require-approval never --outputs-file cdk-outputs.json
         env:
           DEPLOYMENT_ENVIRONMENT: ${{ inputs.environment }}
+          STACK_NAME: ${{ inputs.stack_name }}
+
+      - name: Export stack outputs
+        id: stack-outputs
+        run: echo "json=$(jq -c --arg stack "$STACK_NAME" '.[$stack] // {}' cdk-outputs.json)" >> "$GITHUB_OUTPUT"
+        env:
+          STACK_NAME: ${{ inputs.stack_name }}

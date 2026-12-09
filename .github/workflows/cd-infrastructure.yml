@@ -70,3 +70,26 @@ jobs:
     with:
       environment: ${{ inputs.environment }}
       stack_name: 'example-receiver-app-${{ inputs.environment }}'
+
+  set-receiver-app-variables:
+    name: Set receiver app environment variables
+    needs:
+      - cdk-deploy-receiver-app
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      # GITHUB_TOKEN cannot write Actions variables; needs a fine-grained PAT with "Variables: read and write" on this repo.
+      - name: Update RECEIVER_APP_AWS_* variables
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Secret VARIABLES_WRITE_TOKEN is not set. Create a fine-grained PAT with 'Variables: read and write' on ${GITHUB_REPOSITORY} and store it as repository secret VARIABLES_WRITE_TOKEN."
+            exit 1
+          fi
+          distribution_id=$(jq -er '.DistributionId' <<< "$STACK_OUTPUTS")
+          bucket_name=$(jq -er '.ContentBucketName' <<< "$STACK_OUTPUTS")
+          gh variable set RECEIVER_APP_AWS_CLOUDFRONT_DISTRIBUTION_ID --env "$ENVIRONMENT" --repo "$GITHUB_REPOSITORY" --body "$distribution_id"
+          gh variable set RECEIVER_APP_AWS_BUCKET_NAME --env "$ENVIRONMENT" --repo "$GITHUB_REPOSITORY" --body "$bucket_name"
+        env:
+          GH_TOKEN: ${{ secrets.VARIABLES_WRITE_TOKEN }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          STACK_OUTPUTS: ${{ needs.cdk-deploy-receiver-app.outputs.stack_outputs }}
