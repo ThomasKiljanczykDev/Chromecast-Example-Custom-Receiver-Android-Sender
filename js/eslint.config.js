@@ -1,9 +1,10 @@
-import tseslint from 'typescript-eslint';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
 import { tsEslintConfig } from '@thomas-kiljanczyk-dev/eslint-config';
 
-export default tseslint.config(...tsEslintConfig, {
-    ignores: [
+export default defineConfig(
+    ...tsEslintConfig,
+    globalIgnores([
         '**/dist*/',
         '**/build/',
         '**/.vscode/',
@@ -11,5 +12,5 @@ export default tseslint.config(...tsEslintConfig, {
         '**/cdk.out/',
         '**/prettier.config.js',
         '**/eslint.config.js'
-    ]
-});
+    ])
+);
