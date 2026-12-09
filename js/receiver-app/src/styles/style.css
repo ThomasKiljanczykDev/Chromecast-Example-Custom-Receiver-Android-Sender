@@ -3,7 +3,8 @@ body {
     width: 100%;
 }
 
-body, h1 {
+body,
+h1 {
     margin: 0;
 }
 

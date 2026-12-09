@@ -19,7 +19,11 @@ const baseProps: BaseStackProps = {
 };
 
 function addDevelopmentStacks() {
-    const certificateStack = new CertificatesStack(app, `example-receiver-app-certificates-development`, baseProps);
+    const certificateStack = new CertificatesStack(
+        app,
+        `example-receiver-app-certificates-development`,
+        baseProps
+    );
 
     new ReceiverAppStack(app, `example-receiver-app-development`, {
         ...baseProps,
